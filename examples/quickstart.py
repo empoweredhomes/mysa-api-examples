@@ -157,7 +157,7 @@ def error_code(error):
 
 def main():
     if not CLIENT_ID:
-        sys.exit("Set MYSA_CLIENT_ID to your approved client_id.")
+        sys.exit("Set MYSA_CLIENT_ID to your registered client_id.")
 
     tokens = sign_in()
     access_token = tokens["access_token"]

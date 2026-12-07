@@ -14,31 +14,38 @@ The full API reference is published by the API itself:
 - Agent tool catalogue (MCP): <https://consumer-api.mysa.cloud/v1/agents>
 
 What Mysa tells customers about connecting an app is at
-<https://consumer-api.mysa.cloud/v1/terms>. It is not an agreement with
-developers.
+<https://consumer-api.mysa.cloud/v1/terms> (it is not an agreement with
+developers). The connected app agreement for developers is at
+<https://consumer-api.mysa.cloud/v1/developer-terms>.
 
 The API calls a thermostat a device.
 
 ## 1. Get a client
 
-An app needs Mysa's approval before it can receive tokens. There is no
-self-serve registration. Email [support@getmysa.com](mailto:support@getmysa.com)
+Register a client on the [Mysa developer portal](https://developers.mysa.cloud):
+accept the [connected app agreement](https://consumer-api.mysa.cloud/v1/developer-terms),
+sign in with your Mysa account, and use the portal assistant to create an app
 with:
 
-- your app's name, and the person or company that publishes it;
-- what it does with a customer's thermostats;
+- your app's name and the person or company that publishes it (neither may
+  contain "Mysa" when registering on the portal);
 - every redirect URI it will use, exactly as it will send them. Mysa matches
   redirect URIs exactly, including the port, so a loopback URI (an
   `http://127.0.0.1:<port>/...` address, for an app that runs on the
   customer's own computer) must include the port it will listen on. To run the
-  examples in this repository, include `http://127.0.0.1:8765/callback`; and
-- the scopes it needs (see [Scopes](#3-scopes)). The examples need only
-  `consumer-api/devices.read`.
+  examples in this repository, include `http://127.0.0.1:8765/callback`;
+- the scopes it needs (see [Scopes](#3-scopes)). Scopes are fixed when the app
+  is created; changing them requires creating a new app. The examples need only
+  `consumer-api/devices.read`; and
+- whether to enable MCP access (see
+  [Use with an AI assistant (MCP)](#use-with-an-ai-assistant-mcp)).
 
-Approval is at Mysa's discretion, and Mysa can revoke a client. An approved app
+Review the proposed settings and confirm. The app is active immediately and
 receives a `client_id`. The `client_id` is public. There is no client secret:
-sign-in is proven with PKCE. Use of the API is governed by the terms of Mysa's
-written approval.
+sign-in is proven with PKCE. You can update redirect URIs, toggle MCP access, or
+revoke an app later in the portal. Use of the API is governed by the
+[connected app agreement](https://consumer-api.mysa.cloud/v1/developer-terms),
+and Mysa can limit, suspend, or revoke a client under those terms.
 
 ## 2. Hosts
 
@@ -56,7 +63,7 @@ The sign-in host publishes its metadata at
 ## 3. Scopes
 
 Request only what your app needs, space-separated. A scope your client is not
-approved for sends the customer back to your redirect URI with
+registered for sends the customer back to your redirect URI with
 `error=invalid_scope`. The customer approves the whole set your app asks for.
 
 | Scope | Allows |
@@ -140,7 +147,7 @@ token, as a password:
   commit.
 - Never disable TLS certificate verification.
 - When a customer signs out of your app, delete the tokens you hold for them.
-  If a token leaks, tell [support@getmysa.com](mailto:support@getmysa.com) so
+  If a token leaks, tell [security@getmysa.com](mailto:security@getmysa.com) so
   Mysa can revoke it.
 
 ## 5. Call the API
@@ -207,7 +214,7 @@ Each example signs in with a loopback redirect, lists the customer's
 thermostats, and reads the current state of the first one. It only reads; it
 changes nothing. Tokens are kept in memory and never printed.
 
-Your client must be approved with the redirect URI
+Your client must be registered with the redirect URI
 `http://127.0.0.1:8765/callback` and the scope `consumer-api/devices.read`.
 From a clone of this repository, set your `client_id`:
 
@@ -252,10 +259,13 @@ https://consumer-api.mysa.cloud/v1/mcp
 
 An MCP client finds Mysa's sign-in from that URL and sends the customer
 through the same Mysa sign-in and consent. Mysa does not support dynamic client
-registration, so the MCP client must be configured with its own approved
-`client_id` and a registered redirect URI, and Mysa must enable MCP for that
-client. Requests from a web page (with an `Origin` header) are refused. The
-tools are listed at <https://consumer-api.mysa.cloud/v1/agents>.
+registration, so an MCP client must be configured with a registered `client_id`
+and redirect URI with MCP access enabled on the
+[Mysa developer portal](https://developers.mysa.cloud). To connect a supported
+AI assistant to your own Mysa account, check the portal for its shared client
+setup instead of creating a new app. Requests from a web page (with an `Origin`
+header) are refused. The tools are listed at
+<https://consumer-api.mysa.cloud/v1/agents>.
 
 ## Customers
 
@@ -266,7 +276,7 @@ access and refresh tokens are refused.
 ## Support
 
 For questions about access or the API, email
-[support@getmysa.com](mailto:support@getmysa.com). This repository does not
+[developer@getmysa.com](mailto:developer@getmysa.com). This repository does not
 accept issues or pull requests.
 
 ## Security
@@ -280,8 +290,9 @@ Copyright 2026 Empowered Homes Inc.
 The examples are licensed under the [Apache License 2.0](LICENSE). They are
 examples, not an SDK, and are provided "as is", without warranties or
 conditions of any kind. The licence covers this code only. It does not grant
-access to the Mysa Consumer API; that access is governed by the terms of
-Mysa's written approval.
+access to the Mysa Consumer API; that access is governed by the
+[connected app agreement](https://consumer-api.mysa.cloud/v1/developer-terms)
+(or separate written terms agreed with Mysa).
 
 Mysa is a trademark of Empowered Homes Inc. The Apache License does not grant
 permission to use it.

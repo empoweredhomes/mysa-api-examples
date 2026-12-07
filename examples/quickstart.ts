@@ -148,7 +148,7 @@ async function apiGet<T>(path: string, accessToken: string): Promise<T> {
 }
 
 if (!CLIENT_ID) {
-    fail('Set MYSA_CLIENT_ID to your approved client_id.');
+    fail('Set MYSA_CLIENT_ID to your registered client_id.');
 }
 
 const tokens = await signIn();

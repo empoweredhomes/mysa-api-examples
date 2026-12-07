@@ -12,7 +12,7 @@ set -euo pipefail
 
 AUTH_BASE="https://mysa-backend.mysa.cloud"
 API_BASE="https://consumer-api.mysa.cloud"
-CLIENT_ID="${MYSA_CLIENT_ID:?Set MYSA_CLIENT_ID to your approved client_id.}"
+CLIENT_ID="${MYSA_CLIENT_ID:?Set MYSA_CLIENT_ID to your registered client_id.}"
 REDIRECT_URI="${MYSA_REDIRECT_URI:-http://127.0.0.1:8765/callback}"
 SCOPE="consumer-api/devices.read"
 
