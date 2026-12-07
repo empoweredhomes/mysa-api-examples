@@ -63,7 +63,7 @@ The sign-in host publishes its metadata at
 ## 3. Scopes
 
 Request only what your app needs, space-separated. A scope your client is not
-approved for sends the customer back to your redirect URI with
+registered for sends the customer back to your redirect URI with
 `error=invalid_scope`. The customer approves the whole set your app asks for.
 
 | Scope | Allows |
@@ -147,7 +147,7 @@ token, as a password:
   commit.
 - Never disable TLS certificate verification.
 - When a customer signs out of your app, delete the tokens you hold for them.
-  If a token leaks, tell [support@getmysa.com](mailto:support@getmysa.com) so
+  If a token leaks, tell [security@getmysa.com](mailto:security@getmysa.com) so
   Mysa can revoke it.
 
 ## 5. Call the API
@@ -276,7 +276,7 @@ access and refresh tokens are refused.
 ## Support
 
 For questions about access or the API, email
-[support@getmysa.com](mailto:support@getmysa.com). This repository does not
+[developer@getmysa.com](mailto:developer@getmysa.com). This repository does not
 accept issues or pull requests.
 
 ## Security
